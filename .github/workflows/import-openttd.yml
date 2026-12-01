@@ -1,0 +1,24 @@
+name: Import upstream OpenTTD
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch OpenTTD source and full history
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --bare --single-branch --branch master https://github.com/OpenTTD/OpenTTD.git /tmp/openttd.git
+          git -C /tmp/openttd.git push "https://x-access-token:${GH_TOKEN}@github.com/${TARGET_REPOSITORY}.git" refs/heads/master:refs/heads/main
+          git -C /tmp/openttd.git push "https://x-access-token:${GH_TOKEN}@github.com/${TARGET_REPOSITORY}.git" --tags
