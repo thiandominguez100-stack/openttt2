@@ -20,5 +20,5 @@ jobs:
         run: |
           set -euo pipefail
           git clone --bare --single-branch --branch master https://github.com/OpenTTD/OpenTTD.git /tmp/openttd.git
-          git -C /tmp/openttd.git push "https://x-access-token:${GH_TOKEN}@github.com/${TARGET_REPOSITORY}.git" refs/heads/master:refs/heads/main
+          git -C /tmp/openttd.git push --force "https://x-access-token:${GH_TOKEN}@github.com/${TARGET_REPOSITORY}.git" refs/heads/master:refs/heads/main
           git -C /tmp/openttd.git push "https://x-access-token:${GH_TOKEN}@github.com/${TARGET_REPOSITORY}.git" --tags
